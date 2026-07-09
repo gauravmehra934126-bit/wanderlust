@@ -1,0 +1,66 @@
+<body>
+  <% layout('layouts/boilerplate') %>
+
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+
+        <div class="card form-card shadow-sm border-0 rounded-4">
+          <div class="card-body p-4">
+
+            <h3 class="form-title">Edit Listing</h3>
+
+            <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+
+              <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input name="listing[title]" type="text" class="form-control"
+                  value="<%= listing.title %>" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="listing[description]" class="form-control" rows="3"
+                  required><%= listing.description %></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Image URL</label>
+                <input name="listing[image]" type="text" class="form-control"
+                  value="<%= listing.image %>" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input name="listing[price]" type="number" class="form-control"
+                  value="<%= listing.price %>" required>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Location</label>
+                  <input name="listing[location]" type="text" class="form-control"
+                    value="<%= listing.location %>" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Country</label>
+                  <input name="listing[country]" type="text" class="form-control"
+                    value="<%= listing.country %>" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-custom w-100">
+                Update Listing
+              </button>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
